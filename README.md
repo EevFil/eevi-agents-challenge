@@ -45,6 +45,14 @@ We treat prompt and system-instruction quality as an engineering discipline. An 
 
 Live web app: https://eevi.ai
 
-## A note on source
+## Selected components
 
-This repository is a public overview of a production system. The full application source is private; the architecture, agent design, and stack are documented here, and the live product is available to test above. Representative code excerpts are available to judges on request.
+We have kept the full application source private (see the note to judges below), but these are the engineering pieces behind the agent. We are glad to share sanitized snippets of any of them with judges on request:
+
+- **Director tool interface** — the enum-validated function-call schema the director uses to drive the on-screen surfaces (lesson overview, images, audio, whiteboard, step advancement). It lets the live model advance the lesson but never invent or drift off the planned content.
+- **Stage-based spaced-repetition ladder** — a 9-stage, fixed-interval review scheduler (Anki-style) that decides which words resurface for each learner, and when.
+- **Voice-session orchestration** — the real-time loop that connects to Gemini Live, manages turn-taking and session state to avoid stalls, and dispatches the director's function calls.
+
+## A note for judges
+
+eevi is a live product with real users, so we have chosen not to open-source the full codebase in public, and this repository is private. The live app is available to test at https://eevi.ai. We are very happy to grant judges access to this repository, share sanitized code excerpts, or walk through the implementation directly — just reach out via our Devpost submission.
