@@ -1,6 +1,6 @@
-# eevi — Google for Startups AI Agents Challenge
+# Voice-first AI language tutor — Google for Startups AI Agents Challenge
 
-**Voice-first AI language tutor that gets you speaking from day one.** Real spoken conversations on Gemini Live native audio, adapted to your level, interests, and challenges, grounded in a curriculum mapped to 15+ academic frameworks.
+A real-time spoken language tutor built on **Gemini Live native audio**. Every session is a real conversation, adapted to the learner's level, interests, and challenges, grounded in a curriculum mapped to 15+ academic frameworks in language research.
 
 Live product: https://eevi.ai
 
@@ -14,7 +14,7 @@ Over a billion people are learning a new language right now. Most will never lea
 
 A native-audio model's in-the-moment reasoning degrades as its prompt grows: the more lesson structure you inject, the less fluent and adaptive the speech. So we separate control from conversation.
 
-- **Interactor** — Google Gemini Live (native audio) on Vertex AI. Handles only the live spoken exchange (speaking, feedback, correction) on deliberately light context (the current lesson beat plus a short lookahead), which keeps it natural and responsive.
+- **Interactor** — Gemini Live (native audio) on Vertex AI. Handles only the live spoken exchange (speaking, feedback, correction) on deliberately light context (the current lesson beat plus a short lookahead), which keeps it natural and responsive.
 - **Director** — FastAPI on Cloud Run. Owns the curriculum, lesson state, and per-learner journey, and drives lesson progression and on-screen surfaces (images, audio, whiteboard, step advancement) through a constrained, enum-validated function-call schema, so the model can advance the lesson but never invent or drift off the planned content.
 
 ![Architecture](architecture.png)
@@ -41,18 +41,14 @@ We treat prompt and system-instruction quality as an engineering discipline. An 
 - React + TypeScript (web), Capacitor (iOS and Android)
 - Stripe (billing), Sentry (monitoring)
 
-## Try it
-
-Live web app: https://eevi.ai
-
 ## Selected components
 
-We have kept the full application source private (see the note to judges below), but these are the engineering pieces behind the agent. We are glad to share sanitized snippets of any of them with judges on request:
+The full application source is kept private (see the note to judges), but these are the engineering pieces behind the agent. We are glad to share sanitized snippets of any of them with judges on request:
 
-- **Director tool interface** — the enum-validated function-call schema the director uses to drive the on-screen surfaces (lesson overview, images, audio, whiteboard, step advancement). It lets the live model advance the lesson but never invent or drift off the planned content.
+- **Director tool interface** — the enum-validated function-call schema the director uses to drive the on-screen surfaces. It lets the live model advance the lesson but never invent or drift off the planned content.
 - **Stage-based spaced-repetition ladder** — a 9-stage, fixed-interval review scheduler (Anki-style) that decides which words resurface for each learner, and when.
 - **Voice-session orchestration** — the real-time loop that connects to Gemini Live, manages turn-taking and session state to avoid stalls, and dispatches the director's function calls.
 
 ## A note for judges
 
-eevi is a live product with real users, so we have chosen not to open-source the full codebase in public, and this repository is private. The live app is available to test at https://eevi.ai. We are very happy to grant judges access to this repository, share sanitized code excerpts, or walk through the implementation directly — just reach out via our Devpost submission.
+This repository is a public overview. The full application source is kept private, as this is a live product with real users. The live app is available to test at https://eevi.ai, and we are glad to share sanitized code excerpts or walk through the implementation on request.
